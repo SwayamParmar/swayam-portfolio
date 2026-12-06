@@ -45,7 +45,7 @@ export default function SmartImage({
         >
           <span className="flex flex-col items-center gap-2 text-center">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-gradient font-display text-lg font-bold text-white shadow-glow-sm">
-              AY
+              SP
             </span>
             {fallbackLabel && (
               <span className="px-4 text-xs font-medium text-content-muted">{fallbackLabel}</span>

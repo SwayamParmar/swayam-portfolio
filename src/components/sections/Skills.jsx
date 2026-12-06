@@ -1,118 +1,54 @@
-import { useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { skills, skillCategories, skillHighlights } from '../../data/site';
-import { EASE, DURATION, viewportOnce } from '../../lib/motion';
-import cn from '../../lib/cn';
 import Section from '../ui/Section';
-import SectionHeading from '../ui/SectionHeading';
-import Reveal, { RevealGroup, RevealItem } from '../ui/Reveal';
-import TechIcon from '../ui/TechIcon';
+import Reveal from '../ui/Reveal';
+
+const SKILL_GROUPS = [
+  {
+    label: 'Frontend',
+    items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'Tailwind CSS'],
+  },
+  {
+    label: 'Backend',
+    items: ['Node.js', 'Express.js', 'Laravel', 'REST APIs', 'WebSockets / Socket.IO'],
+  },
+  {
+    label: 'Mobile',
+    items: ['React Native (Expo)'],
+  },
+  {
+    label: 'Data & Cloud',
+    items: ['MySQL', 'MongoDB', 'Redis', 'AWS (EC2, S3)', 'Git & CI/CD'],
+  },
+];
 
 export default function Skills() {
-  const [category, setCategory] = useState('all');
-
-  const visible = useMemo(
-    () => (category === 'all' ? skills : skills.filter((skill) => skill.category === category)),
-    [category]
-  );
-
   return (
-    <Section id="skills" glow="right" grid>
-      <SectionHeading
-        eyebrow="Skills"
-        title="Technologies I"
-        highlight="work with"
-        description="A practical stack spanning frontend, backend, mobile, data, and delivery."
-      />
+    <Section id="skills">
+      <Reveal>
+        <h2 className="font-display text-sm font-semibold uppercase tracking-label text-content-muted">
+          Skills
+        </h2>
 
-      {/* ------------------------------------------------------- Filters -- */}
-      <Reveal delay={0.1} className="mt-10 flex flex-wrap justify-center gap-2">
-        {skillCategories.map((tab) => {
-          const isActive = category === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setCategory(tab.id)}
-              aria-pressed={isActive}
-              className={cn(
-                'relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200',
-                isActive ? 'text-white' : 'text-content-muted hover:text-content-strong'
-              )}
+        <dl className="mt-6 divide-y divide-line border-y border-line">
+          {SKILL_GROUPS.map((group) => (
+            <div
+              key={group.label}
+              className="grid gap-2 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-6"
             >
-              {isActive && (
-                <motion.span
-                  layoutId="skills-tab"
-                  className="absolute inset-0 rounded-full bg-brand-gradient shadow-glow-sm"
-                  transition={{ duration: 0.25, ease: EASE }}
-                />
-              )}
-              <span className="relative z-10">{tab.label}</span>
-            </button>
-          );
-        })}
+              <dt className="text-sm font-semibold text-content-strong">{group.label}</dt>
+              <dd className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-md border border-line bg-card px-2.5 py-1 text-xs font-medium text-content"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Reveal>
-
-      {/* --------------------------------------------------------- Cards -- */}
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {visible.map((skill, index) => (
-          <SkillCard key={`${category}-${skill.id}`} skill={skill} index={index} />
-        ))}
-      </ul>
-
-      {/* ---------------------------------------------------- Highlights -- */}
-      <RevealGroup className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4" stagger={0.05}>
-        {skillHighlights.map((highlight) => (
-          <RevealItem
-            key={highlight.id}
-            className="glass rounded-2xl p-5 text-center transition-transform duration-200 hover:-translate-y-1"
-          >
-            <span className="block font-display text-2xl font-bold text-gradient-static sm:text-3xl">
-              {highlight.value}
-            </span>
-            <span className="mt-1 block text-xs text-content-muted sm:text-[13px]">{highlight.label}</span>
-          </RevealItem>
-        ))}
-      </RevealGroup>
     </Section>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-
-function SkillCard({ skill, index }) {
-  const shouldReduce = useReducedMotion();
-
-  return (
-    <motion.li
-      initial={shouldReduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={{ duration: DURATION.base, ease: EASE, delay: Math.min(index * 0.03, 0.15) }}
-      className="gradient-ring group surface-card surface-card-hover relative overflow-hidden p-5"
-    >
-      {/* Hover wash tinted with the technology's own colour */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-        style={{ background: `radial-gradient(120% 90% at 0% 0%, ${skill.color}22, transparent 60%)` }}
-      />
-
-      <div className="relative flex items-center gap-3">
-        <span
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-line text-xl transition-transform duration-200 ease-premium group-hover:scale-110"
-          style={{ color: skill.color, background: `${skill.color}14` }}
-        >
-          <TechIcon name={skill.icon} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="truncate font-display text-[15px] font-bold text-content-strong">{skill.name}</h3>
-          <p className="text-xs capitalize text-content-subtle">{skill.category}</p>
-        </div>
-        <span className="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary">
-          {skill.category}
-        </span>
-      </div>
-    </motion.li>
   );
 }

@@ -1,7 +1,6 @@
 import ThemeProvider from './theme/ThemeProvider';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import BackToTop from './components/layout/BackToTop';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
 import Skills from './components/sections/Skills';
@@ -31,7 +30,6 @@ export default function App() {
       </main>
 
       <Footer />
-      <BackToTop />
     </ThemeProvider>
   );
 }

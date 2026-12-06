@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
-const STORAGE_KEY = 'ay-theme';
+const STORAGE_KEY = 'sp-theme';
 const SWITCHING_CLASS = 'theme-switching';
 
 const ThemeContext = createContext({
@@ -65,7 +65,7 @@ export function ThemeProvider({ children }) {
 
     // Keep the mobile browser chrome in sync with the page background.
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#050816' : '#F8FAFC');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0C0C0C' : '#F9F9F7');
   }, []);
 
   // Reconcile with whatever the pre-paint script in index.html decided.

@@ -16,7 +16,7 @@
     />
 
     <!-- Theme colour follows the active mode (updated at runtime by ThemeProvider) -->
-    <meta name="theme-color" content="#F8FAFC" />
+    <meta name="theme-color" content="#F9F9F7" />
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website" />
@@ -64,7 +64,7 @@
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('ay-theme');
+          var stored = localStorage.getItem('sp-theme');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
           document.documentElement.classList.toggle('dark', theme === 'dark');

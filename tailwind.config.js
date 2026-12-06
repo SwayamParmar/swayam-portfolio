@@ -1,13 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 
 /**
- * Design system for the Aman Yadav portfolio.
+ * Design system for the Swayam Parmar portfolio.
  *
  * Theme colours are driven by CSS custom properties (defined in src/index.css)
- * so switching between light and dark mode can be *animated* with a CSS
- * transition instead of snapping instantly. Each variable holds a space
- * separated RGB triplet so Tailwind's `<alpha-value>` opacity modifiers
- * (e.g. `bg-card/60`) keep working.
+ * so switching between light and dark mode is instant without triggering
+ * thousands of simultaneous colour transitions.
  */
 const withOpacity = (variable) => `rgb(var(${variable}) / <alpha-value>)`;
 
@@ -41,45 +39,19 @@ module.exports = {
     },
     extend: {
       colors: {
-        /* ---- Brand ramp: teal (primary, 30%) ---- */
+        /* ---- Monochrome brand ramp ---- */
         brand: {
-          50: '#F0FDFA',
-          100: '#CCFBF1',
-          200: '#99F6E4',
-          300: '#5EEAD4',
-          400: '#2DD4BF',
-          500: '#14B8A6',
-          600: '#0D9488',
-          700: '#0F766E',
-          800: '#115E59',
-          900: '#134E4A',
-          DEFAULT: '#14B8A6',
-        },
-        emerald: {
-          50: '#ECFDF5',
-          100: '#D1FAE5',
-          200: '#A7F3D0',
-          300: '#6EE7B7',
-          400: '#34D399',
-          500: '#10B981',
-          600: '#059669',
-          700: '#047857',
-          800: '#065F46',
-          900: '#064E3B',
-          DEFAULT: '#10B981',
-        },
-        amber: {
-          50: '#FFFBEB',
-          100: '#FEF3C7',
-          200: '#FDE68A',
-          300: '#FCD34D',
-          400: '#FBBF24',
-          500: '#F59E0B',
-          600: '#D97706',
-          700: '#B45309',
-          800: '#92400E',
-          900: '#78350F',
-          DEFAULT: '#F59E0B',
+          50: '#F9F9F7',
+          100: '#F2F2EE',
+          200: '#E5E5E0',
+          300: '#D1D1CB',
+          400: '#A1A1A0',
+          500: '#555555',
+          600: '#333333',
+          700: '#242422',
+          800: '#141414',
+          900: '#111111',
+          DEFAULT: '#111111',
         },
 
         /* Semantic brand aliases (theme aware) */
@@ -139,25 +111,15 @@ module.exports = {
       },
 
       boxShadow: {
-        soft: '0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12)',
-        card: '0 2px 6px rgb(15 23 42 / 0.04), 0 18px 40px -24px rgb(15 23 42 / 0.25)',
-        lifted: '0 8px 20px -8px rgb(15 23 42 / 0.16), 0 32px 64px -32px rgb(15 23 42 / 0.35)',
-        glow: '0 0 0 1px rgb(20 184 166 / 0.18), 0 12px 40px -12px rgb(20 184 166 / 0.45)',
-        'glow-sm': '0 6px 20px -8px rgb(20 184 166 / 0.5)',
-        'glow-amber': '0 12px 40px -14px rgb(245 158 11 / 0.55)',
-        'inner-line': 'inset 0 1px 0 0 rgb(255 255 255 / 0.06)',
+        soft: '0 1px 2px rgb(0 0 0 / 0.04)',
+        card: '0 1px 3px rgb(0 0 0 / 0.05)',
+        lifted: '0 4px 16px rgb(0 0 0 / 0.08)',
       },
 
       backgroundImage: {
-        'brand-gradient': 'linear-gradient(120deg, #0D9488 0%, #059669 45%, #10B981 100%)',
-        'brand-gradient-soft':
-          'linear-gradient(120deg, rgb(20 184 166 / 0.16), rgb(16 185 129 / 0.14) 55%, rgb(20 184 166 / 0.16))',
-        'brand-sheen': 'linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 0.35) 50%, transparent 80%)',
-        'grid-light':
-          'linear-gradient(to right, rgb(15 23 42 / 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgb(15 23 42 / 0.055) 1px, transparent 1px)',
-        'grid-dark':
-          'linear-gradient(to right, rgb(148 163 184 / 0.09) 1px, transparent 1px), linear-gradient(to bottom, rgb(148 163 184 / 0.09) 1px, transparent 1px)',
-        'radial-fade': 'radial-gradient(ellipse at center, rgb(20 184 166 / 0.22), transparent 65%)',
+        'brand-gradient': 'linear-gradient(120deg, rgb(var(--color-pill-bg)), rgb(var(--color-pill-bg)))',
+        'brand-gradient-soft': 'linear-gradient(120deg, rgb(var(--color-border-soft)), rgb(var(--color-border-soft)))',
+        'brand-sheen': 'linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 0.25) 50%, transparent 80%)',
       },
 
       backgroundSize: {

@@ -1,354 +1,107 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import {
-  LuMail,
-  LuPhone,
-  LuMapPin,
-  LuCircleCheck,
-  LuSend,
-  LuLoader,
-  LuCircleAlert,
-  LuArrowUpRight,
-} from 'react-icons/lu';
-import { contact, profile, socials } from '../../data/site';
-import { EASE } from '../../lib/motion';
-import cn from '../../lib/cn';
+import { useEffect, useRef, useState } from 'react';
+import { LuCheck, LuCopy } from 'react-icons/lu';
+import { profile, socials } from '../../data/site';
 import Section from '../ui/Section';
-import SectionHeading from '../ui/SectionHeading';
-import Reveal, { RevealGroup, RevealItem } from '../ui/Reveal';
-import SocialLinks from '../ui/SocialLinks';
-
-const CHANNEL_ICONS = { mail: LuMail, phone: LuPhone, pin: LuMapPin, check: LuCircleCheck };
-
-const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
-
-function validate(values) {
-  const errors = {};
-  if (!values.name.trim()) errors.name = 'Please tell me your name.';
-  if (!values.email.trim()) errors.email = 'An email is needed so I can reply.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = 'That email address looks incomplete.';
-  if (!values.subject.trim()) errors.subject = 'Add a short subject.';
-  if (values.message.trim().length < 12) errors.message = 'A little more detail helps me reply properly.';
-  return errors;
-}
+import Reveal from '../ui/Reveal';
 
 export default function Contact() {
-  const [values, setValues] = useState(EMPTY_FORM);
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | sent
-  const shouldReduce = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setValues((current) => ({ ...current, [name]: value }));
-    if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profile.email);
+      } else {
+        const input = document.createElement('textarea');
+        input.value = profile.email;
+        input.setAttribute('readonly', '');
+        input.style.position = 'absolute';
+        input.style.left = '-9999px';
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+
+      setCopied(true);
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const nextErrors = validate(values);
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
-
-    setStatus('sending');
-
-    /**
-     * No backend is wired up yet, so the message is handed to the visitor's
-     * mail client. Swap this block for a fetch() to Formspree, Resend, EmailJS
-     * or your own endpoint when you have one.
-     */
-    window.setTimeout(() => {
-      const body = encodeURIComponent(`${values.message}\n\n— ${values.name} (${values.email})`);
-      const subject = encodeURIComponent(values.subject);
-      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-      setStatus('sent');
-      setValues(EMPTY_FORM);
-      window.setTimeout(() => setStatus('idle'), 6000);
-    }, 900);
-  };
+  const linkedin = socials.find((item) => item.id === 'linkedin');
+  const github = socials.find((item) => item.id === 'github');
 
   return (
-    <Section id="contact" glow="both" grid>
-      <SectionHeading eyebrow={contact.eyebrow} title="Let's work" highlight="together" description={contact.subtitle} />
+    <Section id="contact">
+      <Reveal>
+        <h2 className="font-display text-sm font-semibold uppercase tracking-label text-content-muted">
+          Contact
+        </h2>
 
-      <div className="mt-14 grid gap-8 lg:mt-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
-        {/* ------------------------------------------------------ Details -- */}
-        <div className="flex flex-col gap-6">
-          <RevealGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1" stagger={0.08}>
-            {contact.channels.map((channel) => {
-              const Icon = CHANNEL_ICONS[channel.icon] ?? LuMail;
-              const Wrapper = channel.href ? 'a' : 'div';
-              return (
-                <RevealItem key={channel.id}>
-                  <Wrapper
-                    href={channel.href ?? undefined}
-                    className={cn(
-                      'gradient-ring group surface-card surface-card-hover flex items-center gap-4 p-4',
-                      channel.href && 'cursor-pointer'
-                    )}
-                  >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-gradient-soft text-primary transition-transform duration-300 group-hover:scale-110">
-                      <Icon aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-semibold uppercase tracking-wide text-content-subtle">
-                        {channel.label}
-                      </span>
-                      <span className="block truncate text-sm font-medium text-content-strong">{channel.value}</span>
-                    </span>
-                    {channel.href && (
-                      <LuArrowUpRight
-                        className="shrink-0 text-content-subtle transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </Wrapper>
-                </RevealItem>
-              );
-            })}
-          </RevealGroup>
+        <p className="mt-6 text-base leading-relaxed text-content">
+          Open to full-time Full Stack and React Native roles. The fastest way to reach me is by
+          email.
+        </p>
 
-          {/* Availability card with the paper-plane flight path */}
-          <Reveal delay={0.1} className="relative overflow-hidden rounded-3xl border border-line bg-card p-6">
-            <PaperPlane shouldReduce={shouldReduce} />
-
-            <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-500">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                {profile.availabilityShort}
-              </span>
-
-              <h3 className="mt-4 font-display text-xl font-bold text-content-strong">
-                Let's build something <span className="text-gradient">amazing together</span>
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-content-muted">{profile.responseTime}</p>
-
-              <div className="mt-5">
-                <span className="mb-3 block text-2xs font-semibold uppercase tracking-label text-content-subtle">
-                  Elsewhere
-                </span>
-                <SocialLinks items={socials} size="sm" animate={false} />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* --------------------------------------------------------- Form -- */}
-        <Reveal direction="left" className="relative">
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="gradient-ring gradient-ring-always relative overflow-hidden rounded-3xl border border-line bg-card p-6 shadow-card sm:p-8"
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <a
+            href={`mailto:${profile.email}`}
+            className="text-sm font-semibold text-content-strong underline decoration-line underline-offset-4 transition-colors hover:decoration-content-strong"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand-gradient opacity-10 blur-3xl"
-            />
+            {profile.email}
+          </a>
 
-            <h3 className="relative font-display text-xl font-bold text-content-strong">Send a message</h3>
-            <p className="relative mt-1 text-sm text-content-muted">
-              Fill in the form and I'll get back to you shortly.
-            </p>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs font-medium text-content-strong transition-colors hover:border-line-strong"
+          >
+            {copied ? (
+              <>
+                <LuCheck className="text-xs" aria-hidden="true" />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <LuCopy className="text-xs" aria-hidden="true" />
+                <span>Copy Email</span>
+              </>
+            )}
+          </button>
 
-            <div className="relative mt-6 grid gap-4 sm:grid-cols-2">
-              <Field
-                label="Name"
-                name="name"
-                value={values.name}
-                onChange={handleChange}
-                error={errors.name}
-                placeholder="Your full name"
-                autoComplete="name"
-              />
-              <Field
-                label="Email"
-                name="email"
-                type="email"
-                value={values.email}
-                onChange={handleChange}
-                error={errors.email}
-                placeholder="you@company.com"
-                autoComplete="email"
-              />
-
-              <div className="sm:col-span-2">
-                <Field
-                  label="Subject"
-                  name="subject"
-                  value={values.subject}
-                  onChange={handleChange}
-                  error={errors.subject}
-                  placeholder="What is this about?"
-                  list="contact-subjects"
-                />
-                <datalist id="contact-subjects">
-                  {contact.subjects.map((subject) => (
-                    <option key={subject} value={subject} />
-                  ))}
-                </datalist>
-              </div>
-
-              <div className="sm:col-span-2">
-                <Field
-                  label="Message"
-                  name="message"
-                  as="textarea"
-                  rows={5}
-                  value={values.message}
-                  onChange={handleChange}
-                  error={errors.message}
-                  placeholder="Tell me about your project, timeline and goals…"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={status === 'sending'}
-              className="btn btn-primary group relative mt-6 w-full disabled:cursor-not-allowed disabled:opacity-80"
+          {linkedin && (
+            <a
+              href={linkedin.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-sm font-medium text-content-muted transition-colors hover:text-content-strong"
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={status}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-center gap-2"
-                >
-                  {status === 'sending' && (
-                    <>
-                      <LuLoader className="animate-spin" aria-hidden="true" />
-                      Sending…
-                    </>
-                  )}
-                  {status === 'sent' && (
-                    <>
-                      <LuCircleCheck aria-hidden="true" />
-                      Message ready
-                    </>
-                  )}
-                  {status === 'idle' && (
-                    <>
-                      Send Message
-                      <LuSend
-                        className="transition-transform duration-300 ease-premium group-hover:translate-x-1 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
-                </motion.span>
-              </AnimatePresence>
-            </button>
+              LinkedIn ↗
+            </a>
+          )}
 
-            <AnimatePresence>
-              {status === 'sent' && (
-                <motion.p
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  className="relative mt-4 flex items-start gap-2 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-[13px] text-emerald-600 dark:text-emerald-400"
-                >
-                  <LuCircleCheck className="mt-0.5 shrink-0" aria-hidden="true" />
-                  Your mail app should have opened with the message ready to send. If it didn't, email me directly at{' '}
-                  <a href={`mailto:${profile.email}`} className="font-semibold underline">
-                    {profile.email}
-                  </a>
-                  .
-                </motion.p>
-              )}
-            </AnimatePresence>
-
-            <p className="relative mt-4 text-center text-xs text-content-subtle">
-              Prefer email? Reach me at{' '}
-              <a href={`mailto:${profile.email}`} className="font-medium text-primary hover:underline">
-                {profile.email}
-              </a>
-            </p>
-          </form>
-        </Reveal>
-      </div>
+          {github && (
+            <a
+              href={github.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-sm font-medium text-content-muted transition-colors hover:text-content-strong"
+            >
+              GitHub ↗
+            </a>
+          )}
+        </div>
+      </Reveal>
     </Section>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-
-function Field({ label, name, as = 'input', error, className = '', ...rest }) {
-  const Component = as;
-  const errorId = `${name}-error`;
-
-  return (
-    <div className={className}>
-      <label htmlFor={name} className="mb-1.5 block text-[13px] font-semibold text-content-strong">
-        {label}
-      </label>
-      <Component
-        id={name}
-        name={name}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? errorId : undefined}
-        className={cn('field', as === 'textarea' && 'resize-y min-h-[7.5rem]', error && 'field-error')}
-        {...rest}
-      />
-      <AnimatePresence>
-        {error && (
-          <motion.p
-            id={errorId}
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2 }}
-            className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-500"
-          >
-            <LuCircleAlert className="shrink-0" aria-hidden="true" />
-            {error}
-          </motion.p>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-/** Decorative paper plane tracing a dashed gradient flight path. */
-function PaperPlane({ shouldReduce }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 320 140"
-      className="pointer-events-none absolute inset-x-0 top-0 h-32 w-full opacity-60"
-      fill="none"
-    >
-      <defs>
-        <linearGradient id="plane-path" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#0D9488" stopOpacity="0" />
-          <stop offset="50%" stopColor="#10B981" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.9" />
-        </linearGradient>
-      </defs>
-
-      <path
-        id="flight-path"
-        d="M-10 118 C 70 118, 96 34, 168 34 S 268 96, 330 22"
-        stroke="url(#plane-path)"
-        strokeWidth="2"
-        strokeDasharray="6 8"
-        strokeLinecap="round"
-      />
-
-      {!shouldReduce && (
-        <g>
-          <path d="M0 -7 L11 0 L0 7 L3 0 Z" fill="#0D9488">
-            <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1">
-              <mpath href="#flight-path" />
-            </animateMotion>
-          </path>
-        </g>
-      )}
-    </svg>
   );
 }

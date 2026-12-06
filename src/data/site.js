@@ -27,9 +27,6 @@ export const socials = [
 ];
 
 export const navLinks = [
-  { id: 'home', label: 'Home', href: '#home' },
-  { id: 'about', label: 'About', href: '#about' },
-  { id: 'skills', label: 'Skills', href: '#skills' },
   { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'contact', label: 'Contact', href: '#contact' },
@@ -145,40 +142,56 @@ export const projectFilters = [
 
 export const projects = [
   {
-    id: 'djobzy-web', title: 'Djobzy — Global Job Portal & Gig Marketplace', category: 'website', year: 'ENATS technology LLP', featured: true,
-    summary: 'Production-scale global job portal and gig marketplace supporting dual-role workflows for employers and job seekers.',
-    description: 'Developed and enhanced a production-scale global job portal and gig marketplace with React.js, Laravel and MySQL. Built dual-role dashboards, real-time chat with Pusher and Laravel Echo, and secure escrow-based payment workflows. Integrated third-party AI recommendation APIs into the backend to improve user engagement and platform traffic, and optimized MySQL query performance through composite indexing and N+1 query elimination.',
-    image: '/assets/images/project-commerce-dashboard.svg', accent: 'teal', technologies: ['React.js', 'Laravel', 'MySQL', 'Pusher', 'Laravel Echo', 'REST APIs'],
-    metrics: [{ label: 'API Response Time', value: '~30%' }, { label: 'Agile Sprints', value: '6+' }],
+    id: 'djobzy-web',
+    title: 'Djobzy — Global Job Portal & Gig Marketplace',
+    context: 'ENATS technology LLP',
+    summary: 'Production job portal and gig marketplace supporting dual-role employer and job seeker workflows.',
+    points: [
+      'Built real-time messaging, escrow payment flows, and AI recommendation API integrations.',
+      'Reduced average API response times by ~30% using composite MySQL indexes and removing N+1 queries.',
+    ],
+    technologies: ['React.js', 'Laravel', 'MySQL', 'Pusher', 'Laravel Echo', 'REST APIs'],
     links: { demo: 'https://djobzy.com' },
   },
   {
-    id: 'bonito', title: 'Bonito — Interior Design Platform', category: 'website', year: 'ENATS technology LLP', featured: false,
-    summary: 'Customer-facing interior design platform with CMS-backed asset management and mobile-first responsive layouts.',
-    description: 'Optimized core customer-facing pages with PHP, JavaScript and Bootstrap for faster load speeds and full cross-browser support. Built REST APIs and CMS backend integrations for scalable asset management and secure data delivery, resolved critical UI/UX bottlenecks, and engineered mobile-first responsive layouts using CSS Grid and Flexbox.',
-    image: '/assets/images/project-portfolio-cms.svg', accent: 'amber', technologies: ['PHP', 'JavaScript', 'Bootstrap', 'REST APIs', 'CMS', 'CSS Grid', 'Flexbox'],
-    metrics: [{ label: 'Page Load Speed', value: '~35%' }, { label: 'UI/UX Issues Fixed', value: '20+' }],
-    links: { demo: 'https://bonito.in' },
-  },
-  {
-    id: 'djobzy-mobile', title: 'Djobzy Mobile Application', category: 'mobile', year: 'Early Access', featured: true,
-    summary: 'Cross-platform mobile experience for job discovery, gig workflows, messaging, and job updates.',
-    description: 'Led full-stack mobile development from Figma wireframes to production-ready UI, REST API design, Laravel backend architecture, authentication, real-time chat, and push notifications.',
-    image: '/assets/images/project-chat-app.svg', accent: 'teal', technologies: ['React Native (Expo)', 'Laravel', 'MySQL', 'Laravel Sanctum', 'Zustand', 'REST APIs', 'Figma'],
-    metrics: [{ label: 'Platform', value: 'Android' }, { label: 'Stage', value: 'Early Access' }],
+    id: 'djobzy-mobile',
+    title: 'Djobzy Mobile App',
+    context: 'ENATS technology LLP · Android',
+    summary: 'Cross-platform mobile app for job discovery, gig workflows, real-time messaging, and job alerts.',
+    points: [
+      'Built mobile UI and state management with React Native (Expo) and Zustand.',
+      'Integrated Laravel Sanctum authentication and REST APIs synced with the web platform.',
+    ],
+    technologies: ['React Native (Expo)', 'Laravel', 'MySQL', 'Laravel Sanctum', 'Zustand', 'REST APIs'],
     links: { demo: 'https://play.google.com/store/apps/details?id=com.djobzy.www' },
   },
   {
-    id: 'talkstream', title: 'TalkStream', category: 'fullstack', year: 'Personal Project', featured: true,
-    summary: 'Full-stack real-time messaging with private conversations, presence, typing indicators, and delivery status.',
-    description: 'A MERN and TypeScript messaging application with Socket.IO real-time events, JWT authentication, media and file uploads, Cloudinary integration, lazy loading, MongoDB query optimization, and text-search indexing.',
-    image: '/assets/images/project-chat-app.svg', accent: 'emerald', technologies: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'TypeScript', 'Socket.IO', 'Tailwind CSS'],
-    metrics: [{ label: 'Architecture', value: 'MERN' }, { label: 'Transport', value: 'Socket.IO' }],
+    id: 'bonito',
+    title: 'Bonito — Interior Design Platform',
+    context: 'ENATS technology LLP',
+    summary: 'Customer-facing interior design platform with CMS-backed asset management and responsive layouts.',
+    points: [
+      'Improved page load speed by ~35% through asset optimization and frontend cleanup.',
+      'Resolved 20+ responsive UI/UX issues across desktop and mobile browsers.',
+    ],
+    technologies: ['PHP', 'JavaScript', 'Bootstrap', 'REST APIs', 'CMS', 'CSS Grid'],
+    links: { demo: 'https://bonito.in' },
+  },
+  {
+    id: 'talkstream',
+    title: 'TalkStream',
+    context: 'Personal Project',
+    summary: 'Full-stack real-time messaging app with private chats, online presence, typing indicators, and delivery status.',
+    points: [
+      'Built real-time event handling with Socket.IO on Node.js and Express.',
+      'Designed typed React + TypeScript frontend with MongoDB message persistence.',
+    ],
+    technologies: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'TypeScript', 'Socket.IO', 'Tailwind CSS'],
     links: { demo: 'https://talkstream-realtime.vercel.app' },
   },
 ];
 
-export const projectsCta = { label: 'View GitHub', href: 'https://github.com/SwayamParmar' };
+export const projectsCta = { label: 'More projects on GitHub', href: 'https://github.com/SwayamParmar' };
 
 export const contact = {
   eyebrow: 'Contact', title: "Let's connect", subtitle: 'For professional opportunities, technical conversations, or questions about my work, reach me through the details below.',

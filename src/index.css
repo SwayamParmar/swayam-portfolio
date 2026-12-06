@@ -4,87 +4,83 @@
 
 /* ==========================================================================
    THEME TOKENS
-   Every colour is a space separated RGB triplet so Tailwind opacity
-   modifiers (bg-card/60) keep working. Light is the default; `.dark` on
-   <html> overrides them. Swapping these variables is what changes the
-   theme; see THEME SWITCHING below for why the swap is not animated.
+   Monochrome palette using space-separated RGB triplets so Tailwind opacity
+   modifiers (e.g. bg-card/60) keep working. Light is the default; `.dark` on
+   <html> overrides them.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
   /* Surfaces */
-  --color-bg: 248 250 252; /* #F8FAFC */
-  --color-bg-alt: 241 245 249; /* #F1F5F9 */
+  --color-bg: 249 249 247; /* #F9F9F7 */
+  --color-bg-alt: 249 249 247; /* #F9F9F7 */
   --color-card: 255 255 255; /* #FFFFFF */
-  --color-card-alt: 248 250 252;
-  --color-elevated: 255 255 255;
+  --color-card-alt: 249 249 247; /* #F9F9F7 */
+  --color-elevated: 255 255 255; /* #FFFFFF */
 
   /* Content */
-  --color-text: 30 41 59; /* slate-800 */
-  --color-text-strong: 11 18 32; /* deep navy */
-  --color-text-muted: 71 85 105;
-  --color-text-subtle: 100 116 139;
-  --color-text-inverted: 255 255 255;
+  --color-text: 85 85 85; /* #555555 */
+  --color-text-strong: 17 17 17; /* #111111 */
+  --color-text-muted: 85 85 85; /* #555555 */
+  --color-text-subtle: 119 119 119;
+  --color-text-inverted: 255 255 255; /* #FFFFFF */
 
   /* Lines */
-  --color-border: 226 232 240;
-  --color-border-strong: 203 213 225;
-  --color-border-soft: 241 245 249;
+  --color-border: 229 229 224; /* #E5E5E0 */
+  --color-border-strong: 208 208 202;
+  --color-border-soft: 240 240 236;
 
-  /* Brand — Deep Teal · 60-30-10: neutral slate base, teal primary, amber accent */
-  --color-primary: 13 148 136; /* teal 600 */
-  --color-secondary: 5 150 105; /* emerald 600 */
-  --color-accent: 245 158 11; /* amber 500 */
+  /* Monochrome semantic accents */
+  --color-primary: 17 17 17; /* #111111 */
+  --color-secondary: 85 85 85; /* #555555 */
+  --color-accent: 85 85 85; /* #555555 */
+  --color-pill-bg: 17 17 17; /* #111111 */
 
-  /* Effects */
+  /* Glass & surface effects */
   --glass-bg: 255 255 255;
-  --glass-alpha: 0.72;
-  --glass-border: 255 255 255;
-  --glass-border-alpha: 0.8;
-  --shadow-color: 15 23 42;
-  --glow-alpha: 0.16;
-  --grid-color: 15 23 42;
-  --grid-alpha: 0.05;
-  --wave-opacity: 0.16;
+  --glass-alpha: 0.85;
+  --glass-border: 229 229 224;
+  --glass-border-alpha: 0.9;
 
   /* Layout rhythm */
   --nav-height: 4.5rem;
-  --section-space: clamp(5rem, 9vw, 8.5rem);
+  --section-space: clamp(4rem, 6vw, 5rem);
 }
 
 .dark {
   color-scheme: dark;
 
-  --color-bg: 5 8 22; /* #050816 */
-  --color-bg-alt: 8 12 30;
-  --color-card: 13 20 37; /* #0D1425 */
-  --color-card-alt: 17 25 46;
-  --color-elevated: 20 29 53;
+  /* Surfaces */
+  --color-bg: 12 12 12; /* #0C0C0C */
+  --color-bg-alt: 12 12 12; /* #0C0C0C */
+  --color-card: 20 20 20; /* #141414 */
+  --color-card-alt: 20 20 20; /* #141414 */
+  --color-elevated: 26 26 26;
 
-  --color-text: 226 232 240;
-  --color-text-strong: 255 255 255;
-  --color-text-muted: 148 163 184;
-  --color-text-subtle: 116 132 156;
-  --color-text-inverted: 5 8 22;
+  /* Content */
+  --color-text: 161 161 160; /* #A1A1A0 */
+  --color-text-strong: 244 244 242; /* #F4F4F2 */
+  --color-text-muted: 161 161 160; /* #A1A1A0 */
+  --color-text-subtle: 130 130 128;
+  --color-text-inverted: 12 12 12; /* #0C0C0C */
 
-  --color-border: 39 51 82;
-  --color-border-strong: 60 76 116;
-  --color-border-soft: 26 36 62;
+  /* Lines */
+  --color-border: 36 36 34; /* #242422 */
+  --color-border-strong: 56 56 53;
+  --color-border-soft: 26 26 24;
 
-  --color-primary: 45 212 191; /* teal 400 — brighter on dark */
-  --color-secondary: 52 211 153;
-  --color-accent: 251 191 36;
+  /* Monochrome semantic accents */
+  --color-primary: 244 244 242; /* #F4F4F2 */
+  --color-secondary: 161 161 160; /* #A1A1A0 */
+  --color-accent: 161 161 160; /* #A1A1A0 */
+  --color-pill-bg: 36 36 34; /* #242422 */
 
-  --glass-bg: 13 20 37;
-  --glass-alpha: 0.6;
-  --glass-border: 148 163 184;
-  --glass-border-alpha: 0.14;
-  --shadow-color: 0 0 0;
-  --glow-alpha: 0.38;
-  --grid-color: 148 163 184;
-  --grid-alpha: 0.08;
-  --wave-opacity: 0.3;
+  /* Glass & surface effects */
+  --glass-bg: 20 20 20;
+  --glass-alpha: 0.85;
+  --glass-border: 36 36 34;
+  --glass-border-alpha: 0.9;
 }
 
 /* ==========================================================================
@@ -107,7 +103,6 @@
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
-    /* No theme transition here on purpose — see THEME SWITCHING below. */
   }
 
   h1,
@@ -125,11 +120,10 @@
   }
 
   ::selection {
-    background: rgb(var(--color-primary) / 0.24);
+    background: rgb(var(--color-primary) / 0.14);
     color: rgb(var(--color-text-strong));
   }
 
-  /* Focus ring — visible, on-brand, keyboard only. */
   :focus-visible {
     outline: 2px solid rgb(var(--color-primary));
     outline-offset: 3px;
@@ -142,18 +136,17 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: rgb(var(--color-bg-alt));
+    background: rgb(var(--color-bg));
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgb(var(--color-primary) / 0.55), rgb(var(--color-secondary) / 0.55));
+    background: rgb(var(--color-border-strong));
     border-radius: 999px;
-    border: 2px solid rgb(var(--color-bg-alt));
+    border: 2px solid rgb(var(--color-bg));
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, rgb(var(--color-primary) / 0.85), rgb(var(--color-secondary) / 0.85));
+    background: rgb(var(--color-text-subtle));
   }
 
-  /* Native form controls follow the theme */
   input,
   textarea,
   select,
@@ -172,28 +165,6 @@
     height: auto;
   }
 }
-
-/* ==========================================================================
-   THEME SWITCHING
-
-   Swapping the variables above changes ~1,240 elements at once. Any element
-   whose colour actually changes and that has a transition covering it starts
-   a CSS transition — and `* { border-color }` in the base layer means every
-   element on the page qualifies on all four border sides.
-
-   Measured on this page, cross-fading the swap started 6,165 concurrent
-   transitions (4,968 of them border-colour, nearly all on zero-width borders
-   nobody can see) and blocked the main thread long enough that the compositor
-   kept presenting stale layers — which is what read as ghosted, doubled and
-   overlapping text.
-
-   So the swap is not animated at all. This class is applied for exactly one
-   frame around the flip to suppress every transition that would otherwise
-   fire, then removed. Result: one style recalc, zero transitions, instant.
-
-   `animation` is deliberately untouched — killing it here would restart the
-   ambient background loops on every toggle.
-   ========================================================================== */
 
 .theme-switching,
 .theme-switching *,
@@ -220,18 +191,8 @@
 
   /* ---------- Text ---------- */
 
-  .text-gradient {
-    @apply bg-brand-gradient bg-clip-text text-transparent;
-    background-size: 200% 200%;
-    animation: gradient-pan 9s ease infinite;
-  }
-
-  .text-gradient-static {
-    @apply bg-brand-gradient bg-clip-text text-transparent;
-  }
-
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-2xs font-semibold uppercase tracking-label text-primary;
+    @apply inline-flex items-center gap-2 text-2xs font-semibold uppercase tracking-label text-content-muted;
   }
 
   /* ---------- Surfaces ---------- */
@@ -239,59 +200,28 @@
   .glass {
     background: rgb(var(--glass-bg) / var(--glass-alpha));
     border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 
   .glass-strong {
-    background: rgb(var(--glass-bg) / calc(var(--glass-alpha) + 0.18));
-    border: 1px solid rgb(var(--glass-border) / calc(var(--glass-border-alpha) + 0.06));
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    backdrop-filter: blur(22px) saturate(150%);
+    background: rgb(var(--glass-bg) / 0.94);
+    border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 
   .surface-card {
-    @apply rounded-3xl border border-line bg-card;
-    box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 18px 40px -28px rgb(var(--shadow-color) / 0.45);
+    @apply rounded-2xl border border-line bg-card;
   }
 
   .surface-card-hover {
-    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease;
   }
 
   .surface-card-hover:hover {
-    transform: translateY(-4px);
-    border-color: rgb(var(--color-primary) / 0.35);
-    box-shadow: 0 10px 24px -14px rgb(var(--shadow-color) / 0.5),
-      0 28px 60px -32px rgb(var(--color-primary) / calc(var(--glow-alpha) + 0.3));
-  }
-
-  /* Thin gradient hairline that appears on hover */
-  .gradient-ring {
-    position: relative;
-  }
-  .gradient-ring::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgb(13 148 136 / 0.9), rgb(5 150 105 / 0.7) 50%, rgb(16 185 129 / 0.9));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-  .gradient-ring:hover::before,
-  .gradient-ring:focus-within::before {
-    opacity: 1;
-  }
-  .gradient-ring-always::before {
-    opacity: 1;
+    transform: translateY(-2px);
+    border-color: rgb(var(--color-border-strong));
   }
 
   /* ---------- Buttons ---------- */
@@ -299,124 +229,80 @@
   .btn {
     @apply relative inline-flex select-none items-center justify-center gap-2 rounded-full text-sm font-semibold;
     padding: 0.75rem 1.5rem;
-    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 260ms ease, border-color 260ms ease, color 260ms ease;
-    will-change: transform;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease,
+      background-color 200ms ease, border-color 200ms ease, color 200ms ease;
   }
   .btn:active {
-    transform: scale(0.975);
+    transform: scale(0.98);
   }
 
   .btn-primary {
-    @apply text-white;
-    background: linear-gradient(120deg, #0d9488, #059669 45%, #10b981 100%);
-    background-size: 200% 200%;
-    box-shadow: 0 8px 24px -12px rgb(13 148 136 / 0.8);
+    @apply bg-content-strong text-content-inverted;
   }
   .btn-primary:hover {
-    background-position: 100% 50%;
-    box-shadow: 0 12px 34px -12px rgb(13 148 136 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.08) inset;
-    transform: translateY(-2px);
+    opacity: 0.88;
   }
 
   .btn-ghost {
     @apply border border-line bg-card text-content-strong;
   }
   .btn-ghost:hover {
-    border-color: rgb(var(--color-primary) / 0.45);
-    color: rgb(var(--color-primary));
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px -16px rgb(var(--color-primary) / 0.8);
+    border-color: rgb(var(--color-border-strong));
+    background: rgb(var(--color-card-alt));
   }
 
   .btn-outline {
-    @apply border border-primary/40 bg-transparent text-primary;
+    @apply border border-line-strong bg-transparent text-content-strong;
   }
   .btn-outline:hover {
-    background: rgb(var(--color-primary) / 0.08);
-    transform: translateY(-2px);
+    background: rgb(var(--color-card));
   }
 
   /* ---------- Chips / badges ---------- */
 
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-card-alt px-3 py-1 text-xs font-medium text-content-muted;
-    transition: color 240ms ease, border-color 240ms ease, background-color 240ms ease, transform 240ms ease;
+    transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
   }
   .chip:hover {
-    color: rgb(var(--color-primary));
-    border-color: rgb(var(--color-primary) / 0.4);
-    transform: translateY(-1px);
+    color: rgb(var(--color-text-strong));
+    border-color: rgb(var(--color-border-strong));
   }
 
   .tech-pill {
-    @apply inline-flex items-center gap-2 rounded-xl border border-line bg-card/80 px-3 py-1.5 text-xs font-semibold text-content-muted;
+    @apply inline-flex items-center gap-2 rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-medium text-content-muted;
   }
 
   /* ---------- Icon buttons / socials ---------- */
 
   .icon-btn {
     @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-content-muted;
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 280ms ease, border-color 280ms ease,
-      box-shadow 280ms ease, background-color 280ms ease;
+    transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
   }
   .icon-btn:hover {
-    color: rgb(var(--color-primary));
-    border-color: rgb(var(--color-primary) / 0.45);
-    transform: translateY(-3px) scale(1.07);
-    box-shadow: 0 10px 24px -12px rgb(var(--color-primary) / 0.85);
+    color: rgb(var(--color-text-strong));
+    border-color: rgb(var(--color-border-strong));
   }
 
   /* ---------- Form fields ---------- */
 
   .field {
-    @apply w-full rounded-2xl border border-line bg-card-alt px-4 py-3 text-sm text-content-strong;
-    transition: border-color 260ms ease, box-shadow 260ms ease, background-color 260ms ease;
+    @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-sm text-content-strong;
+    transition: border-color 200ms ease, background-color 200ms ease;
   }
   .field:focus {
     outline: none;
-    border-color: rgb(var(--color-primary) / 0.6);
-    background: rgb(var(--color-card));
-    box-shadow: 0 0 0 4px rgb(var(--color-primary) / 0.12);
+    border-color: rgb(var(--color-text-strong));
   }
   .field-error {
-    border-color: rgb(244 63 94 / 0.65) !important;
-    box-shadow: 0 0 0 4px rgb(244 63 94 / 0.1) !important;
+    border-color: rgb(225 29 72 / 0.75) !important;
   }
 
   /* ---------- Decorative ---------- */
 
-  .grid-backdrop {
-    background-image: linear-gradient(to right, rgb(var(--grid-color) / var(--grid-alpha)) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--grid-color) / var(--grid-alpha)) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-
-  .glow-blob {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(72px);
-    opacity: var(--glow-alpha);
-    pointer-events: none;
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
-    will-change: transform, opacity;
-  }
-
   .hairline {
     height: 1px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      rgb(var(--color-primary) / 0.35),
-      rgb(var(--color-accent) / 0.35),
-      transparent
-    );
-  }
-
-  .noise-overlay {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-    background-size: 240px 240px;
+    background: rgb(var(--color-border));
   }
 }
 
@@ -459,7 +345,6 @@
 
 /* ==========================================================================
    REDUCED MOTION
-   Honour the OS setting: keep the design, drop the movement.
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -474,9 +359,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .glow-blob {
-    animation: none !important;
   }
 }
